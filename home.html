@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Troubleshooter Assistant</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+  :root {
+  /* KING GOLD STYLE */
+  --gold-color: #ffd700;           /* Real Gold */
+  --bg-primary: #0a0a0a;           /* Royal Black */
+  --bg-secondary: #121212;         /* Card/Section BG */
+  --bg-tertiary: #1a1a1a;          /* Hover BG */
+  --glass: rgba(255, 215, 0, 0.05); /* Transparent gold glass */
+
+  --text-primary: #fffbe6;         /* Soft White Gold */
+  --text-secondary: #d1c479;       /* Faded Gold */
+  --text-accent: var(--gold-color);
+
+  --border-color: #806d00;         /* Burnt Gold */
+  --gold-glow: 0 0 18px #ffd700;
+
+  --shadow: var(--gold-glow);
+  --shadow-lg: 0 0 35px #ffd700;
+  --radius: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.button-gold {
+  background: var(--gold-color);
+  color: #000;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.5rem;
+  font-weight: bold;
+  box-shadow: var(--gold-glow);
+  transition: 0.2s ease;
+}
+.button-gold:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 28px var(--gold-color);
+  cursor: pointer;
+}
+
+.card-gold {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.input-gold {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  box-shadow: inset 0 0 5px #ffd700;
+}
+.input-gold:focus {
+  outline: none;
+  box-shadow: 0 0 12px var(--gold-color);
+}
+
+
+
+
+        [data-theme="dark"] {
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --bg-tertiary: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --border-color: #4b5563;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* AI Assistant Toggle */
+        .ai-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .ai-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .ai-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border-color);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Results Section */
+        .results-section {
+            margin-bottom: 3rem;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .results-count {
+            color: var(--text-secondary);
+        }
+
+        .sort-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .sort-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .sort-btn.active,
+        .sort-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Solution Cards */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .solution-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .solution-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .solution-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            flex: 1;
+        }
+
+        .difficulty-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 1rem;
+        }
+
+        .difficulty-low {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+
+        .difficulty-medium {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+        }
+
+        .difficulty-high {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+        }
+
+        .solution-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .solution-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .solution-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .solution-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Detailed Solution Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--bg-primary);
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            transform: scale(1.1);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .solution-steps {
+            margin: 2rem 0;
+        }
+
+        .step {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .step-number {
+            background: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .step-content {
+            display: inline-block;
+            vertical-align: top;
+            width: calc(100% - 50px);
+        }
+
+        .code-block {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Feedback Section */
+        .feedback-section {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feedback-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .feedback-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feedback-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .feedback-btn.positive:hover {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .feedback-btn.negative:hover {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .solutions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories {
+                justify-content: center;
+            }
+
+            .results-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scale-in {
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-tools"></i>
+                    PC Troubleshooter
+                </div>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                    <span id="theme-text">Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1>PC Troubleshooter Assistant</h1>
+                <p>Describe your PC problem and get instant, detailed solutions with step-by-step guidance</p>
+            </section>
+
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        class="search-input" 
+                        placeholder="Describe your PC problem... (e.g., 'file not found error', 'computer won't start')"
+                        id="searchInput"
+                    >
+                    <button class="search-btn" onclick="searchProblems()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <!-- Categories -->
+                <div class="categories">
+                    <button class="category-btn active" data-category="all">All Problems</button>
+                    <button class="category-btn" data-category="filesystem">File System</button>
+                    <button class="category-btn" data-category="internet">Internet</button>
+                    <button class="category-btn" data-category="startup">Startup</button>
+                    <button class="category-btn" data-category="bluescreen">Blue Screen</button>
+                    <button class="category-btn" data-category="software">Software</button>
+                    <button class="category-btn" data-category="hardware">Hardware</button>
+                    <button class="category-btn" data-category="performance">Performance</button>
+                </div>
+
+                <!-- AI Assistant Toggle -->
+                <div class="ai-toggle">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Assistant Mode</span>
+                    <label class="ai-switch">
+                        <input type="checkbox" id="aiMode">
+                        <span class="slider"></span>
+                    </label>
+                    <span style="font-size: 0.9rem; color: var(--text-secondary);">Not sure how to describe your issue?</span>
+                </div>
+            </section>
+
+            <!-- Loading Animation -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Searching for solutions...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <div class="results-count" id="resultsCount">Found 0 solutions</div>
+                    <div class="sort-options">
+                        <button class="sort-btn active" data-sort="relevance">Most Relevant</button>
+                        <button class="sort-btn" data-sort="difficulty">Difficulty</button>
+                        <button class="sort-btn" data-sort="popularity">Most Popular</button>
+                    </div>
+                </div>
+
+                <div class="solutions-grid" id="solutionsGrid">
+                    <!-- Solutions will be populated here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Detailed Solution Modal -->
+    <div id="solutionModal" class="modal">
+        <div class="modal-content scale-in">
+            <div class="modal-header">
+                <span class="close" onclick="closeSolutionModal()">&times;</span>
+                <h2 id="modalTitle">Solution Details</h2>
+                <div id="modalMeta" style="margin-top: 0.5rem; opacity: 0.9;"></div>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Detailed solution content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock Database - In a real app, this would be in MongoDB
+        const mockProblems = [
+            {
+                id: 1,
+                title: "File Not Found Error",
+                description: "When running programs or scripts, you get 'file not found' or 'path not found' errors",
+                category: "filesystem",
+                difficulty: "low",
+                popularity: 95,
+                tags: ["python", "cli", "windows", "path"],
+                cause: "The file path is incorrect, the file doesn't exist, or there are permission issues",
+                solutions: [
+                    "Verify the exact filename and path - check for typos",
+                    "Use absolute path instead of relative path in your script",
+                    "Check if the file actually exists in the specified location",
+                    "Verify file permissions - ensure you have read access",
+                    "For Python scripts, check your current working directory with os.getcwd()"
+                ],
+                detailedSteps: [
+                    {
+                        title: "Check File Existence",
+                        content: "First, navigate to the directory where you think the file should be located and verify it exists.",
+                        code: "dir filename.ext\n# or on Linux/Mac\nls -la filename.ext"
+                    },
+                    {
+                        title: "Use Absolute Paths",
+                        content: "Instead of relative paths, use the full path to the file to avoid path-related issues.",
+                        code: "# Instead of: './data/file.txt'\n# Use: 'C:\\Users\\YourName\\Documents\\data\\file.txt'\n# or: '/home/username/Documents/data/file.txt'"
+                    },
+                    {
+                        title: "Check Permissions",
+                        content: "Ensure you have the necessary permissions to access the file.",
+                        code: "# Windows - check file Properties > Security\n# Linux/Mac\nls -la filename.ext\nchmod 644 filename.ext"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Computer Won't Start - Black Screen",
+                description: "Your computer powers on but shows only a black screen with no display",
+                category: "startup",
+                difficulty: "medium",
+                popularity: 88,
+                tags: ["hardware", "display", "boot", "troubleshooting"],
+                cause: "Could be due to loose connections, faulty RAM, graphics card issues, or power supply problems",
+                solutions: [
+                    "Check all cable connections (power, display, internal cables)",
+                    "Try a different display cable or monitor",
+                    "Reseat RAM modules - remove and reinstall them",
+                    "Clear CMOS/BIOS settings by removing battery for 5 minutes",
+                    "Test with minimal hardware configuration"
+                ],
+                detailedSteps: [
+                    {
+                        title: "Basic Connection Check",
+                        content: "Start with the most common issues - loose or faulty connections.",
+                        code: "1. Power cable firmly connected to both PC and wall outlet\n2. Display cable (HDMI/VGA/DVI) properly connected\n3. Monitor is powered on and set to correct input\n4. Try different display cable if available"
+                    },
+                    {
+                        title: "Reseat Memory (RAM)",
+                        content: "Faulty or loose RAM is a common cause of black screen issues.",
+                        code: "⚠️ POWER OFF and unplug PC first\n1. Open computer case\n2. Locate RAM modules (long thin cards in slots)\n3. Press down clips on both sides to release\n4. Remove RAM and reinsert firmly until clips snap\n5. Try one stick at a time if multiple modules"
+                    },
+                    {
+                        title: "Clear CMOS",
+                        content: "Reset BIOS settings to default which can resolve boot issues.",
+                        code: "⚠️ POWER OFF and unplug PC first\n1. Locate CMOS battery (small round battery on motherboard)\n2. Remove battery for 5-10 minutes\n3. Reinsert battery\n4. OR find 'Clear CMOS' jumper and follow motherboard manual"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Internet Connection Issues",
+                description: "Unable to connect to the internet or experiencing slow/intermittent connectivity",
+                category: "internet",
+                difficulty: "low",
+                popularity: 92,
+                tags: ["wifi", "ethernet", "dns", "router"],
+                cause: "Problems can stem from ISP issues, router problems, DNS configuration, or network adapter issues",
+                solutions: [
+                    "Restart your modem and router (unplug for 30 seconds)",
+                    "Check all cable connections",
+                    "Run Windows Network Troubleshooter",
+                    "Flush DNS cache and reset network settings",
+                    "Update network adapter drivers"
+                ],
+                detailedSteps: [
+                    {
+                        title: "Power Cycle Network Equipment",
+                        content: "This resolves most connectivity issues by refreshing the connection.",
+                        code: "1. Unplug modem power cable\n2. Unplug router power cable\n3. Wait 30 seconds\n4. Plug in modem first, wait 2 minutes\n5. Plug in router, wait 2 minutes\n6. Test internet connection"
+                    },
+                    {
+                        title: "Flush DNS and Reset Network",
+                        content: "Clear cached DNS entries and reset network configuration.",
+                        code: "# Open Command Prompt as Administrator\nipconfig /flushdns\nipconfig /release\nipconfig /renew\nnetsh winsock reset\nnetsh int ip reset\n# Restart computer after running these commands"
+                    },
+                    {
+                        title: "Check Network Adapter",
+                        content: "Ensure your network adapter is working properly and has latest drivers.",
+                        code: "1. Right-click 'This PC' > Properties > Device Manager\n2. Expand 'Network adapters'\n3. Look for yellow warning signs\n4. Right-click adapter > Update driver\n5. Or download latest driver from manufacturer's website"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Blue Screen of Death (BSOD)",
+                description: "Computer crashes with blue screen showing error codes like SYSTEM_THREAD_EXCEPTION_NOT_HANDLED",
+                category: "bluescreen",
+                difficulty: "high",
+                popularity: 75,
+                tags: ["crash", "drivers", "memory", "system"],
+                cause: "Usually caused by faulty drivers, hardware issues, memory problems, or corrupt system files",
+                solutions: [
+                    "Note the exact error code and research it",
+                    "Boot into Safe Mode and uninstall recently installed drivers/software",
+                    "Run memory diagnostic test",
+                    "Check for Windows updates",
+                    "Run system file checker (sfc /scannow)"
+                ],
+                detailedSteps: [
+                    {
+                        title: "Identify the Error Code",
+                        content: "The BSOD shows important error information that helps identify the cause.",
+                        code: "Common BSOD codes:\n- SYSTEM_THREAD_EXCEPTION_NOT_HANDLED (driver issue)\n- MEMORY_MANAGEMENT (RAM problem)\n- DRIVER_IRQL_NOT_LESS_OR_EQUAL (driver conflict)\n- KERNEL_SECURITY_CHECK_FAILURE (system corruption)\n\nWrite down the exact code and any file names mentioned"
+                    },
+                    {
+                        title: "Boot into Safe Mode",
+                        content: "Safe Mode loads only essential drivers, allowing you to troubleshoot.",
+                        code: "Method 1: During boot, press F8 repeatedly\nMethod 2: Hold Shift while clicking Restart\nMethod 3: From Command Prompt:\nbcdedit /set {default} safeboot minimal\n# (Remove with: bcdedit /deletevalue {default} safeboot)"
+                    },
+                    {
+                        title: "Run System Diagnostics",
+                        content: "Use built-in Windows tools to check for problems.",
+                        code: "# Run as Administrator\n# Check system files\nsfc /scannow\n\n# Check disk for errors\nchkdsk C: /f /r\n\n# Memory diagnostic (requires restart)\nmdsched.exe"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "Slow Computer Performance",
+                description: "Computer is running slower than usual, programs take long time to open, or system freezes",
+                category: "performance",
+                difficulty: "medium",
+                popularity: 90,
+                tags: ["speed", "optimization", "startup", "disk"],
+                cause: "Common causes include too many startup programs, low disk space, malware, or aging hardware",
+                solutions: [
+                    "Disable unnecessary startup programs",
+                    "Clean up disk space and run disk cleanup",
+                    "Run antivirus and anti-malware scans",
+                    "Check for Windows updates",
+                    "Consider upgrading to SSD if using traditional hard drive"
+                ],
+                detailedSteps: [
+                    {
+                        title: "Disable Startup Programs",
+                        content: "Reduce boot time by disabling programs that start automatically.",
+                        code: "# Method 1: Task Manager\n1. Ctrl+Shift+Esc to open Task Manager\n2. Click 'Startup' tab\n3. Right-click programs with 'High' startup impact\n4. Select 'Disable'\n\n# Method 2: System Configuration\nmsconfig > Startup tab > Open Task Manager"
+                    },
+                    {
+                        title: "Clean Disk Space",
+                        content: "Free up storage space which can significantly improve performance.",
+                        code: "# Built-in Disk Cleanup\n1. Type 'Disk Cleanup' in Start menu\n2. Select C: drive\n3. Check all boxes except 'Downloads'\n4. Click 'Clean up system files' for more options\n\n# PowerShell cleanup\nGet-ChildItem -Path C:\\Windows\\Temp\\* -Recurse | Remove-Item -Force -Recurse"
+                    },
+                    {
+                        title: "Check System Performance",
+                        content: "Monitor what's using your system resources.",
+                        code: "# Task Manager Performance Tab\n1. Ctrl+Shift+Esc\n2. Click 'Performance' tab\n3. Check CPU, Memory, Disk usage\n4. Click 'Processes' tab to see what's using resources\n\n# Resource Monitor\nresmon.exe"
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "Program Won't Open or Crashes",
+                description: "Specific software applications fail to start, crash on startup, or close unexpectedly",
+                category: "software",
+                difficulty: "medium",
+                popularity: 82,
+                tags: ["application", "crash", "compatibility", "install"],
+                cause: "Issues can be due to corrupt installation, compatibility problems, missing dependencies, or conflicts",
+                solutions: [
+                    "Try running the program as administrator",
+                    "Check for program updates or patches",
+                    "Run in compatibility mode for older programs",
+                    "Reinstall the program completely",
+                    "Check Windows Event Viewer for specific error details"
+                ],
+                detailedSteps: [
+                    {
+                        title: "Run as Administrator",
+                        content: "Many programs require elevated permissions to function properly.",
+                        code: "1. Right-click the program icon\n2. Select 'Run as administrator'\n3. Click 'Yes' if prompted by UAC\n\n# To always run as admin:\n1. Right-click program > Properties\n2. Compatibility tab\n3. Check 'Run this program as an administrator'"
+                    },
+                    {
+                        title: "Compatibility Mode",
+                        content: "Run older programs in compatibility mode for previous Windows versions.",
+                        code: "1. Right-click program executable\n2. Properties > Compatibility tab\n3. Check 'Run this program in compatibility mode'\n4. Select appropriate Windows version\n5. Also try checking:\n   - 'Reduced color mode'\n   - 'Run in 640x480 resolution'\n   - 'Disable fullscreen optimizations'"
+                    },
+                    {
+                        title: "Check Event Viewer",
+                        content: "Windows logs detailed error information that can help identify the problem.",
+                        code: "1. Press Win+R, type 'eventvwr.msc'\n2. Navigate to Windows Logs > Application\n3. Look for red 'Error' entries around the time of crash\n4. Double-click errors to see details\n5. Note the 'Source' and 'Event ID' for research"
+                    }
+                ]
+            }
+        ];
+
+        // Application State
+        let currentResults = [];
+        let currentSort = 'relevance';
+        let selectedCategory = 'all';
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeEventListeners();
+            loadInitialData();
+        });
+
+        function initializeEventListeners() {
+            // Search input enter key
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchProblems();
+                }
+            });
+
+            // Category buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedCategory = this.dataset.category;
+                    filterByCategory();
+                });
+            });
+
+            // Sort buttons
+            document.querySelectorAll('.sort-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentSort = this.dataset.sort;
+                    sortResults();
+                });
+            });
+
+            // Modal close on outside click
+            window.addEventListener('click', function(e) {
+                const modal = document.getElementById('solutionModal');
+                if (e.target === modal) {
+                    closeSolutionModal();
+                }
+            });
+        }
+
+        function loadInitialData() {
+            // Show all problems initially
+            currentResults = [...mockProblems];
+            displayResults();
+        }
+
+        function searchProblems() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const aiMode = document.getElementById('aiMode').checked;
+
+            if (!query) {
+                loadInitialData();
+                return;
+            }
+
+            showLoading();
+
+            // Simulate API delay
+            setTimeout(() => {
+                if (aiMode) {
+                    // AI mode - more intelligent matching
+                    currentResults = performAISearch(query);
+                } else {
+                    // Regular search
+                    currentResults = performRegularSearch(query);
+                }
+
+                hideLoading();
+                displayResults();
+            }, 1000);
+        }
+
+        function performRegularSearch(query) {
+            return mockProblems.filter(problem => {
+                const searchText = `${problem.title} ${problem.description} ${problem.tags.join(' ')} ${problem.cause}`.toLowerCase();
+                return searchText.includes(query);
+            });
+        }
+
+        function performAISearch(query) {
+            // Simulate AI-powered search with better relevance scoring
+            const results = mockProblems.map(problem => {
+                let score = 0;
+                const searchText = `${problem.title} ${problem.description} ${problem.tags.join(' ')} ${problem.cause}`.toLowerCase();
+                
+                // Exact title match gets highest score
+                if (problem.title.toLowerCase().includes(query)) {
+                    score += 100;
+                }
+                
+                // Description match
+                if (problem.description.toLowerCase().includes(query)) {
+                    score += 50;
+                }
+                
+                // Tag match
+                problem.tags.forEach(tag => {
+                    if (tag.toLowerCase().includes(query)) {
+                        score += 30;
+                    }
+                });
+                
+                // Keyword similarity (simplified)
+                const queryWords = query.split(' ');
+                queryWords.forEach(word => {
+                    if (searchText.includes(word) && word.length > 2) {
+                        score += 10;
+                    }
+                });
+
+                return { ...problem, relevanceScore: score };
+            }).filter(problem => problem.relevanceScore > 0)
+              .sort((a, b) => b.relevanceScore - a.relevanceScore);
+
+            return results;
+        }
+
+        function filterByCategory() {
+            if (selectedCategory === 'all') {
+                currentResults = [...mockProblems];
+            } else {
+                currentResults = mockProblems.filter(problem => problem.category === selectedCategory);
+            }
+            displayResults();
+        }
+
+        function sortResults() {
+            switch (currentSort) {
+                case 'relevance':
+                    if (currentResults[0] && currentResults[0].relevanceScore !== undefined) {
+                        currentResults.sort((a, b) => b.relevanceScore - a.relevanceScore);
+                    }
+                    break;
+                case 'difficulty':
+                    const difficultyOrder = { 'low': 1, 'medium': 2, 'high': 3 };
+                    currentResults.sort((a, b) => difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty]);
+                    break;
+                case 'popularity':
+                    currentResults.sort((a, b) => b.popularity - a.popularity);
+                    break;
+            }
+            displayResults();
+        }
+
+        function displayResults() {
+            const resultsSection = document.getElementById('resultsSection');
+            const resultsCount = document.getElementById('resultsCount');
+            const solutionsGrid = document.getElementById('solutionsGrid');
+
+            resultsCount.textContent = `Found ${currentResults.length} solution${currentResults.length !== 1 ? 's' : ''}`;
+            
+            if (currentResults.length === 0) {
+                solutionsGrid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--text-secondary); margin-bottom: 1rem;"></i>
+                        <h3>No solutions found</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">Try different keywords or enable AI Assistant mode for better results.</p>
+                        <button class="action-btn btn-primary" onclick="document.getElementById('aiMode').checked = true; searchProblems();">
+                            <i class="fas fa-robot"></i> Try AI Search
+                        </button>
+                    </div>
+                `;
+            } else {
+                solutionsGrid.innerHTML = currentResults.map(problem => createSolutionCard(problem)).join('');
+            }
+
+            resultsSection.style.display = 'block';
+            resultsSection.classList.add('fade-in');
+        }
+
+        function createSolutionCard(problem) {
+            const difficultyClass = `difficulty-${problem.difficulty}`;
+            const tagsHtml = problem.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+            
+            return `
+                <div class="solution-card" onclick="openSolutionModal(${problem.id})">
+                    <div class="solution-header">
+                        <div class="solution-title">${problem.title}</div>
+                        <div class="difficulty-badge ${difficultyClass}">${problem.difficulty.charAt(0).toUpperCase() + problem.difficulty.slice(1)}</div>
+                    </div>
+                    <div class="solution-description">${problem.description}</div>
+                    <div class="solution-meta">
+                        <span><i class="fas fa-eye"></i> ${problem.popularity}% success rate</span>
+                        <span><i class="fas fa-tag"></i> ${problem.category}</span>
+                    </div>
+                    <div class="solution-tags">${tagsHtml}</div>
+                    <div class="solution-actions">
+                        <button class="action-btn btn-primary" onclick="event.stopPropagation(); openSolutionModal(${problem.id})">
+                            <i class="fas fa-eye"></i> View Solution
+                        </button>
+                        <button class="action-btn btn-secondary" onclick="event.stopPropagation(); copySolution(${problem.id})">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn btn-secondary" onclick="event.stopPropagation(); downloadPDF(${problem.id})">
+                            <i class="fas fa-download"></i> PDF
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openSolutionModal(problemId) {
+            const problem = mockProblems.find(p => p.id === problemId);
+            if (!problem) return;
+
+            const modal = document.getElementById('solutionModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMeta = document.getElementById('modalMeta');
+            const modalBody = document.getElementById('modalBody');
+
+            modalTitle.textContent = problem.title;
+            modalMeta.innerHTML = `
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <span><i class="fas fa-layer-group"></i> ${problem.category}</span>
+                    <span><i class="fas fa-signal"></i> ${problem.difficulty} difficulty</span>
+                    <span><i class="fas fa-thumbs-up"></i> ${problem.popularity}% success rate</span>
+                </div>
+            `;
+
+            const stepsHtml = problem.detailedSteps.map((step, index) => `
+                <div class="step">
+                    <div class="step-number">${index + 1}</div>
+                    <div class="step-content">
+                        <h4>${step.title}</h4>
+                        <p>${step.content}</p>
+                        ${step.code ? `<div class="code-block">${step.code}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            modalBody.innerHTML = `
+                <div>
+                    <h3>Problem Description</h3>
+                    <p style="margin-bottom: 2rem; line-height: 1.6;">${problem.description}</p>
+                    
+                    <h3>Root Cause</h3>
+                    <p style="margin-bottom: 2rem; line-height: 1.6; padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+                        <i class="fas fa-exclamation-triangle" style="color: var(--warning-color); margin-right: 0.5rem;"></i>
+                        ${problem.cause}
+                    </p>
+
+                    <h3>Detailed Solution Steps</h3>
+                    <div class="solution-steps">${stepsHtml}</div>
+
+                    <div class="feedback-section">
+                        <h4 style="text-align: center; margin-bottom: 1rem;">Was this solution helpful?</h4>
+                        <div class="feedback-buttons">
+                            <button class="feedback-btn positive" onclick="submitFeedback(${problemId}, 'positive')">
+                                <i class="fas fa-thumbs-up"></i> Yes, it helped!
+                            </button>
+                            <button class="feedback-btn negative" onclick="submitFeedback(${problemId}, 'negative')">
+                                <i class="fas fa-thumbs-down"></i> No, still need help
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSolutionModal() {
+            const modal = document.getElementById('solutionModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function copySolution(problemId) {
+            const problem = mockProblems.find(p => p.id === problemId);
+            if (!problem) return;
+
+            const solutionText = `${problem.title}\n\n${problem.description}\n\nSolutions:\n${problem.solutions.map((s, i) => `${i + 1}. ${s}`).join('\n')}`;
+            
+            navigator.clipboard.writeText(solutionText).then(() => {
+                showNotification('Solution copied to clipboard!', 'success');
+            }).catch(() => {
+                showNotification('Failed to copy solution', 'error');
+            });
+        }
+
+        function downloadPDF(problemId) {
+            const problem = mockProblems.find(p => p.id === problemId);
+            if (!problem) return;
+
+            // In a real application, you would generate a proper PDF
+            // For this demo, we'll create a simple text file
+            const content = `PC Troubleshooter Solution\n\n${problem.title}\n\n${problem.description}\n\nCause: ${problem.cause}\n\nSolutions:\n${problem.solutions.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\nDetailed Steps:\n${problem.detailedSteps.map((step, i) => `\n${i + 1}. ${step.title}\n${step.content}${step.code ? '\n\nCode/Commands:\n' + step.code : ''}`).join('\n')}`;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${problem.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}_solution.txt`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            showNotification('Solution downloaded!', 'success');
+        }
+
+        function submitFeedback(problemId, type) {
+            // In a real application, this would send data to the backend
+            console.log(`Feedback for problem ${problemId}: ${type}`);
+            
+            const message = type === 'positive' ? 
+                'Thank you for your feedback! 🎉' : 
+                'Thanks for letting us know. We\'ll work on improving this solution. 🔧';
+            
+            showNotification(message, type === 'positive' ? 'success' : 'info');
+        }
+
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('resultsSection').style.display = 'none';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 2000;
+                animation: slideIn 0.3s ease-out;
+                max-width: 300px;
+                box-shadow: var(--shadow-lg);
+            `;
+            
+            const colors = {
+                success: '#10b981',
+                error: '#ef4444',
+                info: '#3b82f6'
+            };
+            
+            notification.style.background = colors[type] || colors.info;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-in forwards';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            if (body.dataset.theme === 'dark') {
+                body.dataset.theme = 'light';
+                themeIcon.className = 'fas fa-moon';
+                themeText.textContent = 'Dark Mode';
+            } else {
+                body.dataset.theme = 'dark';
+                themeIcon.className = 'fas fa-sun';
+                themeText.textContent = 'Light Mode';
+            }
+        }
+
+        // Backend API Simulation
+        class PCTroubleshooterAPI {
+            constructor() {
+                this.baseURL = '/api';
+                this.problems = [...mockProblems];
+            }
+
+            async searchProblems(query, category = 'all') {
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                let results = this.problems;
+                
+                if (category !== 'all') {
+                    results = results.filter(p => p.category === category);
+                }
+                
+                if (query) {
+                    results = results.filter(problem => {
+                        const searchText = `${problem.title} ${problem.description} ${problem.tags.join(' ')}`.toLowerCase();
+                        return searchText.includes(query.toLowerCase());
+                    });
+                }
+                
+                return {
+                    success: true,
+                    data: results,
+                    count: results.length
+                };
+            }
+
+            async getProblemById(id) {
+                await new Promise(resolve => setTimeout(resolve, 200));
+                const problem = this.problems.find(p => p.id === id);
+                return {
+                    success: !!problem,
+                    data: problem
+                };
+            }
+
+            async submitFeedback(problemId, feedback) {
+                await new Promise(resolve => setTimeout(resolve, 300));
+                console.log(`API: Feedback submitted for problem ${problemId}:`, feedback);
+                return {
+                    success: true,
+                    message: 'Feedback submitted successfully'
+                };
+            }
+
+            async getStats() {
+                await new Promise(resolve => setTimeout(resolve, 100));
+                return {
+                    success: true,
+                    data: {
+                        totalProblems: this.problems.length,
+                        categoryCounts: this.problems.reduce((acc, p) => {
+                            acc[p.category] = (acc[p.category] || 0) + 1;
+                            return acc;
+                        }, {}),
+                        avgSuccessRate: this.problems.reduce((sum, p) => sum + p.popularity, 0) / this.problems.length
+                    }
+                };
+            }
+        }
+
+        // Initialize API instance
+        const api = new PCTroubleshooterAPI();
+
+        // Add some CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Additional utility functions for real-world deployment
+        function initDatabase() {
+            // MongoDB connection would be established here
+            console.log('Database initialized (simulation)');
+        }
+
+        function setupAPIRoutes() {
+            // Express.js routes would be defined here
+            console.log('API routes configured (simulation)');
+        }
+
+        // Initialize everything
+        initDatabase();
+        setupAPIRoutes();
+    </script>
+</body>
+</html>
